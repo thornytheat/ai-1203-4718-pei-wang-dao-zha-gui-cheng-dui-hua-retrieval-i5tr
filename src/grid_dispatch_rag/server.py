@@ -8,6 +8,11 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 from grid_dispatch_rag.config import RuntimeConfig
+from grid_dispatch_rag.device_correction import (
+    CorrectionConflictError,
+    CorrectionNotFoundError,
+    DeviceCorrectionError,
+)
 from grid_dispatch_rag.pipeline import GridDispatchRagPipeline
 from grid_dispatch_rag.procedure_ver_index import (
     EffectiveOverlapError,
@@ -32,6 +37,12 @@ ROUTE_CATALOG: list[dict[str, str]] = [
     {"method": "POST", "path": "/api/procedures/supersede", "summary": "升版规程并作废旧版递增世代"},
     {"method": "POST", "path": "/api/sessions/ask", "summary": "执行多轮倒闸规程对话检索与重检"},
     {"method": "GET", "path": "/api/sessions/{session_id}/audit", "summary": "审计会话历史依据单现行状态"},
+    {"method": "GET", "path": "/api/sessions/{session_id}/corrections", "summary": "查询设备纠错、确认、作废覆盖与残存评估视图"},
+    {"method": "GET", "path": "/api/sessions/{session_id}/salvage", "summary": "评估历史答复中仍可用于后续追问的残存内容"},
+    {"method": "POST", "path": "/api/sessions/{session_id}/device-confirmations", "summary": "登记值班员已核对确认的设备"},
+    {"method": "POST", "path": "/api/sessions/{session_id}/device-corrections", "summary": "纠正某轮认错的设备并作废旧指代引证"},
+    {"method": "POST", "path": "/api/sessions/{session_id}/voids/recheck", "summary": "对纠错作废引证执行现行性重检"},
+    {"method": "POST", "path": "/api/device-corrections/{correction_id}/undo", "summary": "撤销设备纠错并恢复原指代（作废条款仍重检）"},
     {"method": "POST", "path": "/api/journal/export", "summary": "原子导出问答台账 JSON 快照"},
 ]
 
@@ -127,6 +138,17 @@ class GridDispatchRequestHandler(BaseHTTPRequestHandler):
             self._send_json(HTTPStatus.OK, pipe.audit_session(session_id))
             return
 
+        if len(parts) == 4 and parts[0] == "api" and parts[1] == "sessions" and parts[3] == "corrections":
+            self._send_json(HTTPStatus.OK, pipe.correction_session_view(parts[2]))
+            return
+
+        if len(parts) == 4 and parts[0] == "api" and parts[1] == "sessions" and parts[3] == "salvage":
+            self._send_json(
+                HTTPStatus.OK,
+                pipe.device_corrections.build_salvage_report(parts[2]).to_dict(),
+            )
+            return
+
         self._send_json(HTTPStatus.NOT_FOUND, {"error": f"未找到路由: {path}"})
 
     def do_POST(self) -> None:
@@ -199,6 +221,68 @@ class GridDispatchRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(HTTPStatus.OK, result)
                 return
 
+            parts = [seg for seg in path.split("/") if seg]
+            if (
+                len(parts) == 4
+                and parts[0] == "api"
+                and parts[1] == "sessions"
+                and parts[3] == "device-corrections"
+            ):
+                payload = dict(body)
+                payload["session_id"] = parts[2]
+                self._send_json(HTTPStatus.CREATED, pipe.apply_device_correction(payload))
+                return
+
+            if (
+                len(parts) == 4
+                and parts[0] == "api"
+                and parts[1] == "sessions"
+                and parts[3] == "device-confirmations"
+            ):
+                tags = body.get("device_tags")
+                if tags is None:
+                    tags = [body["device_tag"]] if body.get("device_tag") else []
+                result = pipe.confirm_devices(
+                    session_id=parts[2],
+                    device_tags=[str(tag) for tag in tags],
+                    operator_id=str(body.get("operator_id", "")),
+                    turn_no=body.get("turn_no"),
+                    surface_by_tag=body.get("surface_texts"),
+                )
+                self._send_json(HTTPStatus.CREATED, result)
+                return
+
+            if (
+                len(parts) == 5
+                and parts[0] == "api"
+                and parts[1] == "sessions"
+                and parts[3] == "voids"
+                and parts[4] == "recheck"
+            ):
+                result = pipe.recheck_voided_citations(
+                    session_id=parts[2],
+                    correction_id=body.get("correction_id"),
+                    operator_id=body.get("operator_id"),
+                    as_of=body.get("as_of"),
+                )
+                self._send_json(HTTPStatus.OK, result)
+                return
+
+            if (
+                len(parts) == 4
+                and parts[0] == "api"
+                and parts[1] == "device-corrections"
+                and parts[3] == "undo"
+            ):
+                result = pipe.undo_device_correction(
+                    parts[2],
+                    undo_reason=str(body.get("undo_reason", "")),
+                    operator_id=str(body.get("operator_id", "")),
+                    as_of=body.get("as_of"),
+                )
+                self._send_json(HTTPStatus.OK, result)
+                return
+
             if path == "/api/journal/export":
                 session_id = body.get("session_id")
                 filename = str(body.get("filename", "journal_export.json"))
@@ -208,9 +292,28 @@ class GridDispatchRequestHandler(BaseHTTPRequestHandler):
                 return
 
             self._send_json(HTTPStatus.NOT_FOUND, {"error": f"未找到路由: {path}"})
+        except CorrectionNotFoundError as exc:
+            self._send_json(HTTPStatus.NOT_FOUND, {"error": str(exc), "correction_id": exc.correction_id})
+        except CorrectionConflictError as exc:
+            self._send_json(
+                HTTPStatus.CONFLICT,
+                {
+                    "error": str(exc),
+                    "session_id": exc.session_id,
+                    "expected_generation": exc.expected_generation,
+                    "actual_generation": exc.actual_generation,
+                },
+            )
         except (StaleAclVersionError, StaleProcedureVersionError, EffectiveOverlapError) as exc:
             self._send_json(HTTPStatus.CONFLICT, {"error": str(exc)})
-        except (AclValidationError, ProcedureValidationError, KeyError, ValueError, json.JSONDecodeError) as exc:
+        except (
+            DeviceCorrectionError,
+            AclValidationError,
+            ProcedureValidationError,
+            KeyError,
+            ValueError,
+            json.JSONDecodeError,
+        ) as exc:
             self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
 
 

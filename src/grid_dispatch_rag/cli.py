@@ -31,6 +31,12 @@ def build_parser() -> argparse.ArgumentParser:
     demo_dirty = subparsers.add_parser("demo-dirty", help="运行脏数据与异常对抗校验演练")
     demo_dirty.add_argument("--sample-dir", default=str(_default_sample_dir()))
 
+    demo_correction = subparsers.add_parser(
+        "demo-correction",
+        help="运行设备认错纠错、引证作废、并发屏障、撤销重检与残存评估演练",
+    )
+    demo_correction.add_argument("--sample-dir", default=str(_default_sample_dir()))
+
     ask_cmd = subparsers.add_parser("ask", help="向指定会话发起单轮配网倒闸规程问答")
     ask_cmd.add_argument("--session-id", required=True)
     ask_cmd.add_argument("--operator-id", required=True)
@@ -69,6 +75,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "demo-dirty":
         pipeline = GridDispatchRagPipeline(config=config)
         output = pipeline.run_dirty_demo(args.sample_dir)
+        print(json.dumps(output, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "demo-correction":
+        pipeline = GridDispatchRagPipeline(config=config)
+        output = pipeline.run_correction_demo(args.sample_dir)
         print(json.dumps(output, ensure_ascii=False, indent=2))
         return 0
 

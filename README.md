@@ -10,13 +10,14 @@
 - **前置权限过滤**：在多路召回评分前先依据变电站分级 ACL 矩阵裁决操作员可见范围，防止未授权受控规程进入候选池。
 - **版本与权限失效自动重检**：当规程升版、作废、授权撤销或检索配置哈希变化时，自动作废会话历史旧引用并触发重检。
 - **证据锚点与拒识门控**：每条操作依据附带规程编码、版本号、条款号与精确原文字符区间；分布外输入与无依据查询显式拒答。
+- **设备认错纠错与引证作废（M8）**：值班员可纠正某轮认错的设备，纠错以会话单调屏障世代生效；沿用旧指代的引证写入作废覆盖层（台账原答复只读保全、不删除），并发追问在纠错生效后发出答复会经屏障比对整轮重算；撤销纠错恢复原指代但作废条款强制重检；对同时依赖已确认设备与认错设备的混合答复逐句评估残存比例，后续追问只携带抢救可用依据并过设备依赖闸门。
 
 ## 目录结构
 
-- `src/grid_dispatch_rag/`：核心源码包与 7 个独立业务子包
+- `src/grid_dispatch_rag/`：核心源码包与 8 个独立业务子包（M1–M8，含 `device_correction` 设备指代纠错）
 - `configs/`：`retrieval_policy.json` 与 `substation_catalog.json`
-- `sample_data/`：变电站权限矩阵、规程版本、多轮对话及异常对抗样例
-- `tests/`：7 个子模块独立单元测试与端到端工作流测试
+- `sample_data/`：变电站权限矩阵、规程版本、多轮对话、设备纠错演练与异常对抗样例
+- `tests/`：8 个子模块独立单元测试与端到端工作流测试
 - `docs/`：`DEPTH.md` 与 `SPEC.md`
 
 ## 快速开始
@@ -39,7 +40,13 @@ PYTHONPATH=src python3 -m grid_dispatch_rag demo-normal
 PYTHONPATH=src python3 -m grid_dispatch_rag demo-dirty
 ```
 
-### 4. 启动纯标准库 HTTP API 服务
+### 4. 运行设备认错纠错全链路演练（作废保全 / 并发屏障 / 撤销重检 / 残存评估）
+
+```bash
+PYTHONPATH=src python3 -m grid_dispatch_rag demo-correction
+```
+
+### 5. 启动纯标准库 HTTP API 服务
 
 ```bash
 PYTHONPATH=src python3 -m grid_dispatch_rag serve --host 0.0.0.0 --port 8000

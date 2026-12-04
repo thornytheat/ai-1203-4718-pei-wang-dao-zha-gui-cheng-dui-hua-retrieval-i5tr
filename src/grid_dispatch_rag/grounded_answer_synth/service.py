@@ -109,6 +109,23 @@ class TemperatureCalibrator:
         )
 
 
+def render_anchor_lines(
+    anchors: Sequence[SentenceAnchor],
+    stale_warning: str | None = None,
+) -> list[str]:
+    """按统一格式把证据锚点渲染为答复行（纠错闸门过滤锚点后可复用）。"""
+    lines: list[str] = []
+    if stale_warning:
+        lines.append(f"[版本更新提醒] {stale_warning}")
+    for idx, anchor in enumerate(anchors, start=1):
+        lines.append(
+            f"{idx}. {anchor.sentence} "
+            f"[依据 {anchor.procedure_code} {anchor.version_label} 第{anchor.clause_no}条"
+            f"({anchor.quote_start}:{anchor.quote_end})]"
+        )
+    return lines
+
+
 class GroundedAnswerSynthesizer:
     """带逐句证据锚点合成、温度缩放置信度校准与 OOD 拒识门控器（TRAP-44）。"""
 
@@ -222,15 +239,7 @@ class GroundedAnswerSynthesizer:
             )
 
         anchors = tuple(self._build_anchor(hit) for hit in selected_hits)
-        lines: list[str] = []
-        if stale_warning:
-            lines.append(f"[版本更新提醒] {stale_warning}")
-        for idx, anchor in enumerate(anchors, start=1):
-            lines.append(
-                f"{idx}. {anchor.sentence} "
-                f"[依据 {anchor.procedure_code} {anchor.version_label} 第{anchor.clause_no}条"
-                f"({anchor.quote_start}:{anchor.quote_end})]"
-            )
+        lines = render_anchor_lines(anchors, stale_warning)
 
         return GroundedAnswer(
             answer_status="ANSWERED",

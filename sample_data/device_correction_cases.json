@@ -1,0 +1,97 @@
+{
+  "scenario": "设备认错纠错：旧指代引证作废、并发屏障、撤销重检与混合答复残存评估",
+  "session_id": "SESS-CORR-20261204-01",
+  "operator_id": "OP-DONGCHENG-01",
+  "substation_id": "SUB-35KV-DONGCHENG",
+  "note": "本场景在 acl_matrix_normal.json 与 procedures_normal.json 基础上追加 113 城西线条款与母线-112 混合依赖条款；时间线设定为 2026-12-04。",
+  "extra_acl_rules": [],
+  "extra_procedures": [
+    {
+      "procedure_code": "DL-OP-35KV-FEEDER113",
+      "version_label": "v1.0",
+      "substation_id": "SUB-35KV-DONGCHENG",
+      "category": "GROUNDING",
+      "clearance": "STATION_OPS",
+      "status": "ACTIVE",
+      "effective_from": "2025-06-01T00:00:00Z",
+      "effective_to": null,
+      "title": "东城35kV站113城西线停电验电与装设接地线规程",
+      "clauses": [
+        {
+          "clause_id": "CL-FDR-113-01",
+          "clause_no": "6.1.1",
+          "equipment_tags": ["FEEDER_113", "GROUND_SWITCH", "TESTER_10KV"],
+          "exposure_rank": 2,
+          "text": "113城西线转检修前，须确认113断路器及线路侧隔离开关确在分闸位置，使用合格10kV声光验电器在三相逐相验明确无电压后，先接接地端、后挂导体端装设临时接地线，并合上1137接地刀闸。"
+        }
+      ]
+    },
+    {
+      "procedure_code": "DL-OP-35KV-BUS-FEEDER",
+      "version_label": "v1.0",
+      "substation_id": "SUB-35KV-DONGCHENG",
+      "category": "BUS_TRANSFER",
+      "clearance": "STATION_OPS",
+      "status": "ACTIVE",
+      "effective_from": "2025-09-01T00:00:00Z",
+      "effective_to": null,
+      "title": "东城35kV站母线倒闸与出线间隔配合检修规程",
+      "clauses": [
+        {
+          "clause_id": "CL-MIX-BUS112-01",
+          "clause_no": "7.1.1",
+          "equipment_tags": ["10kV_BUS_II", "BUS_TIE_100", "FEEDER_112"],
+          "exposure_rank": 3,
+          "text": "10kV II段母线倒母线期间配合112东城线间隔检修时，应先确认100母联断路器在合位且三相电流平衡，再核对112东城线间隔断路器与两侧隔离开关确在分位，方可在112侧逐相验电并装设接地线。"
+        },
+        {
+          "clause_id": "CL-BUS-CONFIRM-01",
+          "clause_no": "7.2.1",
+          "equipment_tags": ["10kV_BUS_II", "BUS_TIE_100", "BZT"],
+          "exposure_rank": 1,
+          "text": "已核对确认10kV II段母线、100母联断路器与备自投压板状态时，倒母线前仍须先退出10kV母联备自投压板，再合上100母联断路器并取下母联控制电源熔断器，确认电流平衡后逐路倒换隔离开关。"
+        }
+      ]
+    }
+  ],
+  "confirmed_devices": {
+    "tags": ["10kV_BUS_II", "BUS_TIE_100", "BZT"],
+    "surfaces": {
+      "10kV_BUS_II": "10kV II段母线",
+      "BUS_TIE_100": "100母联断路器",
+      "BZT": "母联备自投压板"
+    },
+    "turn_no": 1,
+    "note": "值班员在第1轮后明确核对确认母线侧三台设备，后续追问需要继续基于这些已确认设备核对。"
+  },
+  "turns": [
+    {
+      "turn_no": 1,
+      "query": "112东城线间隔配合10kV II段母线倒母线时，100母联断路器、备自投压板以及验电挂接地线分别怎么操作？",
+      "as_of": "2026-12-04T08:00:00Z",
+      "expect_mixed_answer": true
+    }
+  ],
+  "correction": {
+    "target_turn_no": 1,
+    "old_device_tag": "FEEDER_112",
+    "new_device_tag": "FEEDER_113",
+    "old_surface_text": "112东城线",
+    "new_surface_text": "113城西线",
+    "operator_id": "OP-DONGCHENG-01",
+    "reason": "值班员核对工作票与调度记录：第1轮所问间隔实为113城西线，系统按 query 中的 112 编号误判为112东城线"
+  },
+  "concurrent_followup": {
+    "query": "那它的验电和挂接地线顺序呢？",
+    "as_of": "2026-12-04T08:15:00Z",
+    "description": "该追问在纠错提交前已完成准备（快照旧指代 FEEDER_112），但答复在纠错生效后才发出，屏障必须触发重算并改用 FEEDER_113。"
+  },
+  "undo": {
+    "undo_reason": "复核工作票与调度记录后确认原指代112东城线无误，撤销本次设备纠错；被作废条款仍须逐条重检。",
+    "as_of": "2026-12-04T08:20:00Z"
+  },
+  "post_undo_turn": {
+    "query": "再核对一遍10kV II段母线倒母线前备自投压板和100母联断路器的现行步骤。",
+    "as_of": "2026-12-04T08:30:00Z"
+  }
+}
