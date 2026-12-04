@@ -1,0 +1,21 @@
+{
+  "code_version": "1.0.0",
+  "bm25_k1": 1.4,
+  "bm25_b": 0.75,
+  "rrf_k": 45,
+  "channel_weights": {
+    "bm25": 0.45,
+    "semantic": 0.35,
+    "structural": 0.20
+  },
+  "ips_clip_min": 0.22,
+  "ips_enabled": true,
+  "top_k": 5,
+  "min_recall_score": 0.04,
+  "calibration_temperature": 1.85,
+  "calibration_bias": -0.35,
+  "ood_energy_threshold": 0.58,
+  "ood_min_domain_overlap": 0.14,
+  "min_calibrated_confidence": 0.42,
+  "max_history_turns": 6
+}

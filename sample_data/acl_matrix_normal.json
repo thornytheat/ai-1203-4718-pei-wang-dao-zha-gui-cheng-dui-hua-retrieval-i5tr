@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "rule_id": "ACL-001",
+      "operator_id": "OP-DONGCHENG-01",
+      "role": "SHIFT_OPERATOR",
+      "substation_id": "SUB-35KV-DONGCHENG",
+      "region": "EAST",
+      "max_clearance": "STATION_OPS",
+      "allowed_categories": ["BUS_TRANSFER", "BREAKER_SWITCH", "GROUNDING", "BZT_CONTROL"],
+      "effect": "ALLOW",
+      "priority": 60,
+      "note": "东城35kV站日常运行值班员基础操作规程授权"
+    },
+    {
+      "rule_id": "ACL-002",
+      "operator_id": "OP-DONGCHENG-01",
+      "role": "SHIFT_OPERATOR",
+      "substation_id": "SUB-110KV-SHUNING",
+      "region": "CORE",
+      "max_clearance": "DISPATCH_RESTRICTED",
+      "allowed_categories": ["EMERGENCY_ISLAND", "BUS_TRANSFER"],
+      "effect": "DENY",
+      "priority": 90,
+      "note": "禁止35kV站值班员访问110kV枢纽站受控调度规程"
+    },
+    {
+      "rule_id": "ACL-003",
+      "operator_id": "OP-CHIEF-09",
+      "role": "DISPATCH_CHIEF",
+      "substation_id": "*",
+      "region": "*",
+      "max_clearance": "DISPATCH_RESTRICTED",
+      "allowed_categories": ["BUS_TRANSFER", "BREAKER_SWITCH", "GROUNDING", "BZT_CONTROL", "EMERGENCY_ISLAND"],
+      "effect": "ALLOW",
+      "priority": 70,
+      "note": "配网当值值班长全域规程阅读授权"
+    },
+    {
+      "rule_id": "ACL-004",
+      "operator_id": "OP-NANQIAO-03",
+      "role": "JUNIOR_OPERATOR",
+      "substation_id": "SUB-10KV-NANQIAO",
+      "region": "SOUTH",
+      "max_clearance": "STATION_OPS",
+      "allowed_categories": ["BREAKER_SWITCH", "GROUNDING"],
+      "effect": "ALLOW",
+      "priority": 50,
+      "note": "南桥10kV配电室值班员断路器与接地条款授权"
+    },
+    {
+      "rule_id": "ACL-005",
+      "operator_id": "OP-NANQIAO-03",
+      "role": "JUNIOR_OPERATOR",
+      "substation_id": "SUB-10KV-NANQIAO",
+      "region": "SOUTH",
+      "max_clearance": "STATION_OPS",
+      "allowed_categories": ["BZT_CONTROL"],
+      "effect": "DENY",
+      "priority": 80,
+      "note": "初级值班员禁止独立查阅并执行备自投整定投退规程"
+    },
+    {
+      "rule_id": "ACL-006",
+      "operator_id": "OP-CHIEF-09",
+      "role": "DISPATCH_CHIEF",
+      "substation_id": "SUB-110KV-SHUNING",
+      "region": "CORE",
+      "max_clearance": "EMERGENCY_COMMAND",
+      "allowed_categories": ["EMERGENCY_ISLAND", "BUS_TRANSFER", "BZT_CONTROL"],
+      "effect": "ALLOW",
+      "priority": 85,
+      "note": "当值值班长枢纽110kV站应急解列最高授权"
+    }
+  ]
+}

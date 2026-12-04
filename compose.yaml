@@ -1,0 +1,19 @@
+services:
+  grid-dispatch-rag:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "18337:8000"
+    environment:
+      GRID_RAG_HOST: "0.0.0.0"
+      GRID_RAG_PORT: "8000"
+      GRID_RAG_DATA_DIR: "/app/runtime_data"
+      GRID_RAG_CONFIG_DIR: "/app/configs"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped

@@ -1,0 +1,118 @@
+{
+  "procedures": [
+    {
+      "procedure_code": "DL-OP-35KV-BUS",
+      "version_label": "v1.0",
+      "substation_id": "SUB-35KV-DONGCHENG",
+      "category": "BUS_TRANSFER",
+      "clearance": "STATION_OPS",
+      "status": "SUPERSEDED",
+      "effective_from": "2024-01-01T00:00:00Z",
+      "effective_to": "2026-06-01T00:00:00Z",
+      "title": "东城35kV站10kV母线倒闸旧版操作规程",
+      "clauses": [
+        {
+          "clause_id": "CL-BUS-101-V1",
+          "clause_no": "4.2.1",
+          "equipment_tags": ["10kV_BUS_II", "BUS_TIE_100", "BZT"],
+          "exposure_rank": 1,
+          "text": "倒10kV II段母线前，可直接合上100母联断路器并保留备自投在投入位置，随后逐路倒换间隔隔离开关。"
+        }
+      ]
+    },
+    {
+      "procedure_code": "DL-OP-35KV-BUS",
+      "version_label": "v2.0",
+      "substation_id": "SUB-35KV-DONGCHENG",
+      "category": "BUS_TRANSFER",
+      "clearance": "STATION_OPS",
+      "status": "ACTIVE",
+      "effective_from": "2026-06-01T00:00:00Z",
+      "effective_to": null,
+      "title": "东城35kV站10kV母线倒闸现行操作规程",
+      "clauses": [
+        {
+          "clause_id": "CL-BUS-101-V2",
+          "clause_no": "4.2.1",
+          "equipment_tags": ["10kV_BUS_II", "BUS_TIE_100", "BZT"],
+          "exposure_rank": 6,
+          "text": "10kV II段母线倒母线操作前，必须先退出10kV母联备自投压板，再合上100母联断路器并取下母联控制电源熔断器，确认母联开关在合位且电流平衡后，方可拉开对应隔离开关。"
+        },
+        {
+          "clause_id": "CL-BUS-102-V2",
+          "clause_no": "4.2.2",
+          "equipment_tags": ["10kV_BUS_II", "PT_10KV", "PROTECTION"],
+          "exposure_rank": 4,
+          "text": "10kV II段母线全部负荷转至I段母线后，须先切换母差保护运行方式并断开II段电压互感器二次空气开关，防止反送电。"
+        }
+      ]
+    },
+    {
+      "procedure_code": "DL-OP-35KV-GND",
+      "version_label": "v1.2",
+      "substation_id": "SUB-35KV-DONGCHENG",
+      "category": "GROUNDING",
+      "clearance": "STATION_OPS",
+      "status": "ACTIVE",
+      "effective_from": "2025-03-01T00:00:00Z",
+      "effective_to": null,
+      "title": "东城35kV站配网线路停电验电与装设接地线规程",
+      "clauses": [
+        {
+          "clause_id": "CL-GND-201-V12",
+          "clause_no": "5.1.1",
+          "equipment_tags": ["FEEDER_112", "GROUND_SWITCH", "TESTER_10KV"],
+          "exposure_rank": 2,
+          "text": "112东城线转检修前，须确认112断路器及线路侧隔离开关确在分闸位置，使用合格10kV声光验电器在三相逐相验明确无电压后，先接接地端、后挂导体端装设临时接地线，并合上1127接地刀闸。"
+        },
+        {
+          "clause_id": "CL-GND-202-V12",
+          "clause_no": "5.1.2",
+          "equipment_tags": ["GROUND_SWITCH", "FIVE_PREVENTION"],
+          "exposure_rank": 5,
+          "text": "严禁带负荷拉合隔离开关，严禁带电合接地刀闸；拆除接地线时须按先拆导体端、后拆接地端的逆序执行，并在微机五防锁具系统中核销钥匙状态。"
+        }
+      ]
+    },
+    {
+      "procedure_code": "DL-OP-10KV-SW",
+      "version_label": "v1.0",
+      "substation_id": "SUB-10KV-NANQIAO",
+      "category": "BREAKER_SWITCH",
+      "clearance": "STATION_OPS",
+      "status": "ACTIVE",
+      "effective_from": "2025-01-01T00:00:00Z",
+      "effective_to": null,
+      "title": "南桥10kV配电室环网柜断路器合解环规程",
+      "clauses": [
+        {
+          "clause_id": "CL-NQ-301-V1",
+          "clause_no": "3.1.1",
+          "equipment_tags": ["RING_MAIN_204", "BREAKER_204", "SF6_GAUGE"],
+          "exposure_rank": 1,
+          "text": "操作南桥配电室204环网柜断路器合环前，应核对SF6气压表处于绿色正常区，并经配调确认两侧相序一致且电压差不超过额定电压的5%。"
+        }
+      ]
+    },
+    {
+      "procedure_code": "DL-OP-110KV-EMERG",
+      "version_label": "v3.0",
+      "substation_id": "SUB-110KV-SHUNING",
+      "category": "EMERGENCY_ISLAND",
+      "clearance": "EMERGENCY_COMMAND",
+      "status": "ACTIVE",
+      "effective_from": "2026-01-01T00:00:00Z",
+      "effective_to": null,
+      "title": "枢纽110kV中心站主变失压应急解列受控规程",
+      "clauses": [
+        {
+          "clause_id": "CL-SN-901-V3",
+          "clause_no": "9.1.1",
+          "equipment_tags": ["MAIN_XFMR_1", "ISLAND_RELAY", "BREAKER_1101"],
+          "exposure_rank": 3,
+          "text": "枢纽110kV中心站1号主变失压时，须由地调值班长下达紧急解列令，断开1101断路器并投入低频减载闭锁压板，严禁未经地调许可自行合环倒送电。"
+        }
+      ]
+    }
+  ]
+}

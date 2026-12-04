@@ -1,0 +1,33 @@
+{
+  "clearance_levels": {
+    "PUBLIC": 1,
+    "STATION_OPS": 2,
+    "DISPATCH_RESTRICTED": 3,
+    "EMERGENCY_COMMAND": 4
+  },
+  "substations": [
+    {
+      "substation_id": "SUB-35KV-DONGCHENG",
+      "name": "东城35kV变电站",
+      "region": "EAST",
+      "voltage_kv": 35,
+      "default_clearance": "STATION_OPS"
+    },
+    {
+      "substation_id": "SUB-10KV-NANQIAO",
+      "name": "南桥10kV配电室",
+      "region": "SOUTH",
+      "voltage_kv": 10,
+      "default_clearance": "STATION_OPS"
+    },
+    {
+      "substation_id": "SUB-110KV-SHUNING",
+      "name": "枢纽110kV中心站",
+      "region": "CORE",
+      "voltage_kv": 110,
+      "default_clearance": "DISPATCH_RESTRICTED"
+    }
+  ],
+  "default_effect": "DENY",
+  "conflict_tie_breaker": "DENY_FIRST"
+}

@@ -1,0 +1,51 @@
+{
+  "session_id": "SESS-DC-20261203-01",
+  "operator_id": "OP-DONGCHENG-01",
+  "substation_id": "SUB-35KV-DONGCHENG",
+  "turns": [
+    {
+      "turn_no": 1,
+      "query": "东城站１０ｋＶ II段母线倒母线前，１００母联断路器和备自投压板怎么操作？",
+      "as_of": "2026-12-03T08:30:00Z"
+    },
+    {
+      "turn_no": 2,
+      "query": "负荷全部转完以后，它上面的电压互感器二次空开和母差保护怎么处理？",
+      "as_of": "2026-12-03T08:35:00Z"
+    },
+    {
+      "turn_no": 3,
+      "query": "如果接下来要把112东城线转检修，验电和挂接地线顺序有什么硬性要求？",
+      "as_of": "2026-12-03T08:40:00Z"
+    }
+  ],
+  "mid_session_revision": {
+    "procedure_code": "DL-OP-35KV-BUS",
+    "superseded_version": "v2.0",
+    "new_version_label": "v2.1",
+    "effective_from": "2026-12-03T09:00:00Z",
+    "effective_to": null,
+    "title": "东城35kV站10kV母线倒闸修订版操作规程（增补红外测温条款）",
+    "clauses": [
+      {
+        "clause_id": "CL-BUS-101-V21",
+        "clause_no": "4.2.1",
+        "equipment_tags": ["10kV_BUS_II", "BUS_TIE_100", "BZT", "INFRARED_SCAN"],
+        "exposure_rank": 3,
+        "text": "10kV II段母线倒母线前，必须先退出10kV母联备自投压板并完成母联隔离开关红外测温核查，再合上100母联断路器、取下母联控制电源熔断器，确认三相电流平衡后方可操作隔离开关。"
+      },
+      {
+        "clause_id": "CL-BUS-102-V21",
+        "clause_no": "4.2.2",
+        "equipment_tags": ["10kV_BUS_II", "PT_10KV", "PROTECTION"],
+        "exposure_rank": 4,
+        "text": "10kV II段母线负荷全转至I段后，须先切换母差保护运行方式，随后断开II段电压互感器二次空气开关并核验二次电压归零。"
+      }
+    ],
+    "recheck_turn": {
+      "turn_no": 4,
+      "query": "再确认一遍刚才那条10kV II段母线倒母线前备自投和母联开关步骤有没有更新？",
+      "as_of": "2026-12-03T09:10:00Z"
+    }
+  }
+}

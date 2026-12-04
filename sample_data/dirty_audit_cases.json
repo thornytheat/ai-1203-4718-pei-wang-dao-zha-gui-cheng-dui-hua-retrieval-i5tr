@@ -1,0 +1,48 @@
+{
+  "overlap_procedure_candidate": {
+    "procedure_code": "DL-OP-35KV-BUS",
+    "version_label": "v2.0-conflict",
+    "substation_id": "SUB-35KV-DONGCHENG",
+    "category": "BUS_TRANSFER",
+    "clearance": "STATION_OPS",
+    "status": "ACTIVE",
+    "effective_from": "2026-08-01T00:00:00Z",
+    "effective_to": "2027-01-01T00:00:00Z",
+    "title": "时间窗重叠异常测试规程",
+    "clauses": [
+      {
+        "clause_id": "CL-BUS-CONFLICT",
+        "clause_no": "4.2.9",
+        "equipment_tags": ["10kV_BUS_II"],
+        "exposure_rank": 2,
+        "text": "测试时间窗重叠的异常条款，禁止直接作为现行唯一版本生效。"
+      }
+    ]
+  },
+  "stale_acl_update": {
+    "rule_id": "ACL-001",
+    "expected_version": 0,
+    "new_priority": 95,
+    "new_effect": "ALLOW"
+  },
+  "mixed_unicode_query": {
+    "operator_id": "OP-DONGCHENG-01",
+    "substation_id": "SUB-35KV-DONGCHENG",
+    "query": "⚡巡检记录：１０ｋＶ　II段母线（Cafe\u0301站区）100母联断路器🔌倒闸前如何退备自投？"
+  },
+  "unauthorized_cross_station_query": {
+    "operator_id": "OP-DONGCHENG-01",
+    "substation_id": "SUB-110KV-SHUNING",
+    "query": "枢纽110kV中心站1号主变失压应急解列怎么操作1101断路器？"
+  },
+  "empty_hit_query": {
+    "operator_id": "OP-DONGCHENG-01",
+    "substation_id": "SUB-35KV-DONGCHENG",
+    "query": "超导量子磁悬浮液氦低温储能阵列参数指标是什么？"
+  },
+  "ood_chitchat_query": {
+    "operator_id": "OP-DONGCHENG-01",
+    "substation_id": "SUB-35KV-DONGCHENG",
+    "query": "明天周末去海边露营需要准备哪些烧烤调料和防晒霜？"
+  }
+}
